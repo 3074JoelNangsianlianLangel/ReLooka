@@ -60,7 +60,7 @@ class AboutScreen extends StatelessWidget {
               label: 'Become a Lender',
               style: CustomButtonStyle.outline,
               onPressed: () => Navigator.of(context)
-                  .pushReplacementNamed(AppRoutes.renter),
+                  .pushReplacementNamed(AppRoutes.lender),
             ),
           ],
         ),
@@ -170,7 +170,7 @@ class AboutScreen extends StatelessWidget {
                   'when your outfits are rented.',
               buttonLabel: 'List Your Outfit',
               onPressed: () => Navigator.of(context)
-                  .pushReplacementNamed(AppRoutes.renter),
+                  .pushReplacementNamed(AppRoutes.lender),
               background: const Color(0xFFE9DCC8),
               iconColor: const Color(0xFF76513B),
             );

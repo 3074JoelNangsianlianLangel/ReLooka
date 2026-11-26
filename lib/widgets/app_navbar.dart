@@ -21,7 +21,7 @@ class AppNavbar extends StatelessWidget implements PreferredSizeWidget {
     ('Home', AppRoutes.home),
     ('Explore', AppRoutes.explore),
     ('Rent', AppRoutes.rent),
-    ('Lender', AppRoutes.renter),
+    ('Lender', AppRoutes.lender),
     ('About', AppRoutes.about),
   ];
 
@@ -59,7 +59,6 @@ class AppNavbar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   // DESKTOP NAVBAR
-  // Original PC layout retained.
   Widget _buildDesktopNavbar(BuildContext context) {
     return Row(
       children: [
@@ -93,6 +92,10 @@ class AppNavbar extends StatelessWidget implements PreferredSizeWidget {
         ),
 
         const SizedBox(width: 8),
+
+        _AiChatButton(current: current),
+
+        const SizedBox(width: 4),
         const _ZoomControls(),
         const _CartButton(),
         const _AccountButton(),
@@ -101,8 +104,6 @@ class AppNavbar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   // MOBILE NAVBAR
-  // First row: Logo, search, cart and account.
-  // Second row: Navigation links and compact zoom.
   Widget _buildMobileNavbar(BuildContext context) {
     return Column(
       children: [
@@ -126,6 +127,8 @@ class AppNavbar extends StatelessWidget implements PreferredSizeWidget {
                 onPressed: () => _openSearch(context),
                 icon: const Icon(Icons.search),
               ),
+
+              _AiChatButton(current: current),
 
               const _CartButton(),
               const _AccountButton(),
@@ -184,6 +187,43 @@ class AppNavbar extends StatelessWidget implements PreferredSizeWidget {
           ),
           child: const _SearchBox(),
         ),
+      ),
+    );
+  }
+}
+
+// AI CHAT BUTTON
+class _AiChatButton extends StatelessWidget {
+  final String? current;
+
+  const _AiChatButton({this.current});
+
+  @override
+  Widget build(BuildContext context) {
+    final selected = current == AppRoutes.aiChat;
+
+    return IconButton(
+      tooltip: 'ReLooka AI Assistant',
+      visualDensity: VisualDensity.compact,
+      onPressed: () {
+        if (!selected) {
+          Navigator.of(context).pushReplacementNamed(
+            AppRoutes.aiChat,
+          );
+        }
+      },
+      style: IconButton.styleFrom(
+        backgroundColor:
+            selected ? AppColors.dark : Colors.transparent,
+        foregroundColor:
+            selected ? Colors.white : AppColors.textPrimary,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+      ),
+      icon: const Icon(
+        Icons.auto_awesome,
+        size: 21,
       ),
     );
   }

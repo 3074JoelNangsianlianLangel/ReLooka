@@ -370,7 +370,7 @@ class ProfileScreen extends StatelessWidget {
                   label: 'Become a Lender',
                   style: CustomButtonStyle.outline,
                   onPressed: () => Navigator.of(context)
-                      .pushReplacementNamed(AppRoutes.renter),
+                      .pushReplacementNamed(AppRoutes.lender),
                 ),
               ],
             ),

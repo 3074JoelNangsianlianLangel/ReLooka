@@ -11,17 +11,17 @@ import 'package:relooka/services/auth_service.dart';
 import 'package:relooka/widgets/custom_button.dart';
 import 'package:relooka/widgets/page_shell.dart';
 
-/// Renter page: for people who rent out their own outfits. Shows their
+/// Lender page: for people who rent out their own outfits. Shows their
 /// wardrobe (every outfit they have listed) and leads to the camera-verified
 /// "List an outfit" form.
-class RenterScreen extends StatefulWidget {
-  const RenterScreen({super.key});
+class LenderScreen extends StatefulWidget {
+  const LenderScreen({super.key});
 
   @override
-  State<RenterScreen> createState() => _RenterScreenState();
+  State<LenderScreen> createState() => _LenderScreenState();
 }
 
-class _RenterScreenState extends State<RenterScreen> {
+class _LenderScreenState extends State<LenderScreen> {
   String _category = 'All';
 
   @override
@@ -38,13 +38,13 @@ class _RenterScreenState extends State<RenterScreen> {
         all.where((l) => active == 'All' || l.category == active).toList();
 
     return PageShell(
-      route: AppRoutes.renter,
+      route: AppRoutes.lender,
       backgroundColor: AppColors.lendBackground,
       children: [
         HeroBanner(
-          title: 'Rent Out Your Wardrobe',
+          title: 'Lend Out Your Wardrobe',
           subtitle:
-              'Become a ReLooka renter. List outfits you rarely wear\nand earn every time someone rents them.',
+              'Become a ReLooka lender. List outfits you rarely wear\nand earn every time someone rents them.',
           buttonLabel: 'List an Outfit',
           imageColor: AppColors.lendPrimary,
           bannerColor: AppColors.lendPrimary,

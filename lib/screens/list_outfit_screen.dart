@@ -113,7 +113,7 @@ class _ListOutfitScreenState extends State<ListOutfitScreen> {
           TextButton(
             onPressed: () {
               Navigator.pop(dialog);
-              Navigator.of(context).pushReplacementNamed(AppRoutes.renter);
+              Navigator.of(context).pushReplacementNamed(AppRoutes.lender);
             },
             child: const Text('View my listings'),
           ),
@@ -127,7 +127,7 @@ class _ListOutfitScreenState extends State<ListOutfitScreen> {
     final auth = context.watch<AuthService>();
 
     return PageShell(
-      route: AppRoutes.renter,
+      route: AppRoutes.lender,
       children: [
         const SectionTitle('List Your Outfit for Rent'),
         Center(
