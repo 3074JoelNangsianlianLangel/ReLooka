@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -17,7 +18,7 @@ import 'package:relooka/widgets/custom_button.dart';
 import 'package:relooka/widgets/page_shell.dart';
 import 'package:relooka/widgets/payment_sheet.dart';
 
-/// Profile: ReLooka ID, order history, payment methods and my listings.
+/// Profile: ReLooka ID, order history, payment methods and wardrobe overview.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -53,12 +54,13 @@ class ProfileScreen extends StatelessWidget {
     final wide = MediaQuery.of(context).size.width >= 900;
 
     final orderSection = _orders(context, orders.orders);
+
     final side = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _payments(context, orders),
         const SizedBox(height: 28),
-        _listings(context, listings.listings),
+        _wardrobe(context, listings.listings),
       ],
     );
 
@@ -99,7 +101,7 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  // ---- Header -------------------------------------------------------------
+  // ---- Profile header -----------------------------------------------------
 
   Widget _header(BuildContext context, AppUser u) {
     Widget info(IconData icon, String text) => Padding(
@@ -345,82 +347,198 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  // ---- My listings --------------------------------------------------------
+  // ---- My wardrobe --------------------------------------------------------
 
-  Widget _listings(BuildContext context, List<OutfitListing> listings) {
+  Widget _wardrobe(
+      BuildContext context, List<OutfitListing> listings) {
+    final total = listings.length;
+    final underReview =
+        listings.where((l) => l.status == 'Under review').length;
+    final live = total - underReview;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionTitle('My Listings'),
-        if (listings.isEmpty)
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: AppColors.surface,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text('You have not listed any outfits.',
-                    style: TextStyle(color: AppColors.textSecondary)),
-                const SizedBox(height: 12),
-                CustomButton(
-                  label: 'Become a Lender',
-                  style: CustomButtonStyle.outline,
-                  onPressed: () => Navigator.of(context)
-                      .pushReplacementNamed(AppRoutes.lender),
-                ),
-              ],
-            ),
-          )
-        else
-          for (final l in listings)
-            Container(
-              margin: const EdgeInsets.only(bottom: 12),
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                borderRadius: BorderRadius.circular(14),
+        const SectionTitle('My Wardrobe'),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Expanded(
+                    child: Text(
+                      'Your clothing collection',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  Icon(Icons.checkroom_outlined,
+                      color: AppColors.textSecondary, size: 25),
+                ],
               ),
-              child: Row(children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: SizedBox(
-                    width: 56,
-                    height: 70,
-                    child: l.photos.isEmpty
-                        ? const ColoredBox(color: AppColors.border)
-                        : Image.memory(l.photos.first.bytes, fit: BoxFit.cover),
+              const SizedBox(height: 16),
+
+              Row(
+                children: [
+                  _wardrobeStat(total.toString(), 'In wardrobe'),
+                  const SizedBox(width: 8),
+                  _wardrobeStat(live.toString(), 'Live'),
+                  const SizedBox(width: 8),
+                  _wardrobeStat(underReview.toString(), 'Under review'),
+                ],
+              ),
+
+              const SizedBox(height: 18),
+
+              if (listings.isEmpty)
+                const Text(
+                  'Your wardrobe is empty. Start adding outfits to make them available for rental.',
+                  style: TextStyle(
+                    color: AppColors.textSecondary,
+                    height: 1.5,
+                  ),
+                )
+              else ...[
+                const Text(
+                  'Recently added',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 13,
                   ),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(l.name,
-                          style:
-                              const TextStyle(fontWeight: FontWeight.w700)),
-                      Text('${l.id} · ${rupees(l.rentPerDay)}/day',
-                          style: const TextStyle(
-                              fontSize: 12, color: AppColors.textSecondary)),
-                    ],
+                const SizedBox(height: 10),
+
+                for (final listing in listings.take(2))
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Row(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: SizedBox(
+                            width: 48,
+                            height: 56,
+                            child: listing.photos.isEmpty
+                                ? const ColoredBox(
+                                    color: AppColors.border,
+                                    child: Icon(Icons.checkroom_outlined),
+                                  )
+                                : Image.memory(
+                                    listing.photos.first.bytes,
+                                    fit: BoxFit.cover,
+                                  ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                listing.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              const SizedBox(height: 3),
+                              Text(
+                                '${listing.category} · ${rupees(listing.rentPerDay)}/day',
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: AppColors.textSecondary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.chip,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Text(
+                            listing.status,
+                            style: const TextStyle(fontSize: 10),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
+              ],
+
+              const SizedBox(height: 8),
+
+              CustomButton(
+                label: 'Manage Wardrobe',
+                leadingIcon: Icons.checkroom_outlined,
+                expanded: true,
+                buttonColor: AppColors.dark,
+                textColor: Colors.white,
+                onPressed: () =>
+                    Navigator.of(context).pushNamed(AppRoutes.lender),
+              ),
+
+              const SizedBox(height: 10),
+
+              const Text(
+                'Add outfits, manage listings and check their status.',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: AppColors.textSecondary,
                 ),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: AppColors.chip,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(l.status, style: const TextStyle(fontSize: 12)),
-                ),
-              ]),
-            ),
+              ),
+            ],
+          ),
+        ),
       ],
+    );
+  }
+
+  Widget _wardrobeStat(String value, String label) {
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: 5,
+          vertical: 12,
+        ),
+        decoration: BoxDecoration(
+          color: AppColors.chip,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Column(
+          children: [
+            Text(
+              value,
+              style: AppTheme.heading(size: 22),
+            ),
+            const SizedBox(height: 3),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 10,
+                color: AppColors.textSecondary,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
