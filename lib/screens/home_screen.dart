@@ -418,24 +418,12 @@ class _HomeFooter extends StatelessWidget {
           ),
         ),
         SizedBox(height: 5),
-        Text(
-          'Coming soon',
-          style: TextStyle(color: Colors.white70, fontSize: 13),
-        ),
-
-        SizedBox(height: 18),
-
-        Text(
-          'Customer Helpline',
+        SelectableText(
+          '+91 70448 19291',
           style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.w600,
+            color: Colors.white70,
+            fontSize: 13,
           ),
-        ),
-        SizedBox(height: 5),
-        Text(
-          'Number to be announced',
-          style: TextStyle(color: Colors.white70, fontSize: 13),
         ),
 
         SizedBox(height: 18),
@@ -450,7 +438,10 @@ class _HomeFooter extends StatelessWidget {
         SizedBox(height: 5),
         Text(
           'Email to be announced',
-          style: TextStyle(color: Colors.white70, fontSize: 13),
+          style: TextStyle(
+            color: Colors.white70,
+            fontSize: 13,
+          ),
         ),
 
         SizedBox(height: 18),
