@@ -2,6 +2,8 @@
 import 'package:flutter/material.dart';
 
 import 'package:relooka/models/product_model.dart';
+import 'package:relooka/models/order_model.dart';
+
 import 'package:relooka/screens/about_screen.dart';
 import 'package:relooka/screens/ai_chat_screen.dart';
 import 'package:relooka/screens/cart_screen.dart';
@@ -10,6 +12,7 @@ import 'package:relooka/screens/home_screen.dart';
 import 'package:relooka/screens/lender_screen.dart';
 import 'package:relooka/screens/list_outfit_screen.dart';
 import 'package:relooka/screens/login_screen.dart';
+import 'package:relooka/screens/order_tracking_screen.dart';
 import 'package:relooka/screens/product_detail_screen.dart';
 import 'package:relooka/screens/profile_screen.dart';
 import 'package:relooka/screens/register_screen.dart';
@@ -38,6 +41,9 @@ class AppRoutes {
   /// Pass a Product as the route argument.
   static const product = '/product';
   static const virtualTryOn = '/virtual-try-on';
+
+  /// Pass an Order as the route argument.
+  static const orderTracking = '/order-tracking';
 
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     Widget page;
@@ -100,6 +106,13 @@ class AppRoutes {
         final args = settings.arguments;
         page = args is Product
             ? VirtualTryOnScreen(product: args)
+            : const HomeScreen();
+        break;
+
+      case orderTracking:
+        final args = settings.arguments;
+        page = args is Order
+            ? OrderTrackingScreen(order: args)
             : const HomeScreen();
         break;
 

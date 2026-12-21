@@ -207,12 +207,12 @@ class ProfileScreen extends StatelessWidget {
             ]),
           )
         else
-          for (final o in orders) _orderCard(o),
+          for (final o in orders) _orderCard(context, o),
       ],
     );
   }
 
-  Widget _orderCard(Order o) => Container(
+  Widget _orderCard(BuildContext context, Order o) => Container(
         width: double.infinity,
         margin: const EdgeInsets.only(bottom: 14),
         padding: const EdgeInsets.all(16),
@@ -288,6 +288,20 @@ class ProfileScreen extends StatelessWidget {
             Text('Includes ${rupees(o.deposits)} refundable deposit',
                 style: const TextStyle(
                     fontSize: 11, color: AppColors.textSecondary)),
+
+            // Track Order button
+            const SizedBox(height: 14),
+            CustomButton(
+              label: 'Track Order',
+              leadingIcon: Icons.location_on_outlined,
+              expanded: true,
+              onPressed: () {
+                Navigator.of(context).pushNamed(
+                  AppRoutes.orderTracking,
+                  arguments: o,
+                );
+              },
+            ),
           ],
         ),
       );

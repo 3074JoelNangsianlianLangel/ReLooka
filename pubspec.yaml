@@ -1,3 +1,4 @@
+
 name: relooka
 description: ReLooka - rent pre-loved ethnic wear.
 publish_to: "none"
@@ -13,6 +14,8 @@ dependencies:
   google_fonts: ^6.2.1
   camera: ^0.11.0
   image_picker: ^1.2.4
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.1
 
 dev_dependencies:
   flutter_test:
